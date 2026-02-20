@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Murilo iPhone | Premium Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #020408;
+            --accent: #007aff;
+            --accent-glow: rgba(0, 122, 255, 0.5);
+            --surface: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body { 
+            background: var(--bg-dark); 
+            color: var(--text); 
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* --- FUNDO ANIMADO ELEGANTE --- */
+        .mesh-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(at 0% 0%, hsla(215, 98%, 15%, 1) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(230, 98%, 10%, 1) 0, transparent 50%), 
+                radial-gradient(at 50% 50%, hsla(210, 100%, 5%, 1) 0, transparent 50%),
+                radial-gradient(at 0% 100%, hsla(240, 90%, 12%, 1) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(210, 95%, 18%, 1) 0, transparent 50%);
+            background-size: 200% 200%;
+            animation: gradientMove 15s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(20px);
+            padding: 20px 8%; position: fixed; width: 100%; top: 0; z-index: 1000;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-size: 1.3rem; font-weight: 800; letter-spacing: -1px; }
+        .logo span { color: var(--accent); }
+
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .insta-link { color: white; font-size: 1.3rem; transition: 0.3s; }
+        .insta-link:hover { color: var(--accent); }
+
+        /* --- HERO --- */
+        .hero { padding: 180px 8% 60px; text-align: center; animation: fadeIn 1s ease; }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; letter-spacing: -2px; line-height: 1.1; }
+        .hero h1 span { background: linear-gradient(to right, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .experience-tag { color: var(--accent); font-weight: 700; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; display: block; }
+
+        /* --- FILTROS --- */
+        .filter-container { display: flex; justify-content: center; gap: 15px; margin-bottom: 50px; flex-wrap: wrap; }
+        .filter-btn { 
+            background: var(--surface); border: 1px solid var(--border); color: #ccc; 
+            padding: 12px 28px; border-radius: 50px; cursor: pointer; font-weight: 600; 
+            transition: 0.4s; backdrop-filter: blur(5px);
+        }
+        .filter-btn:hover { border-color: var(--accent); color: white; }
+        .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+
+        /* --- GRID & CARDS --- */
+        .container { padding: 0 8% 100px; max-width: 1400px; margin: 0 auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.03); border-radius: 24px; padding: 30px;
+            border: 1px solid var(--border); backdrop-filter: blur(10px);
+            transition: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); text-align: center;
+        }
+        .product-card:hover { transform: translateY(-10px); border-color: var(--accent); background: rgba(255, 255, 255, 0.06); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .product-card img { width: 100%; height: 250px; object-fit: contain; margin-bottom: 25px; transition: 0.5s; }
+        
+        .price { font-size: 1.8rem; font-weight: 800; color: var(--text); margin: 15px 0; display: block; }
+        .btn-buy { 
+            background: white; color: black; border: none; padding: 15px; width: 100%; 
+            border-radius: 14px; font-weight: 700; cursor: pointer; transition: 0.3s;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-buy:hover { background: var(--accent); color: white; }
+
+        /* --- ADMIN --- */
+        #admin-panel { display: none; background: rgba(0,0,0,0.8); margin: 110px 8% 20px; padding: 30px; border-radius: 20px; border: 1px solid var(--accent); animation: slideDown 0.5s ease; }
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .admin-grid input, .admin-grid select { background: #111; border: 1px solid var(--border); color: white; padding: 12px; border-radius: 10px; }
+
+        /* --- WHATSAPP --- */
+        .wpp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px; z-index: 1000; box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4); text-decoration: none; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="mesh-gradient"></div>
+
+    <header>
+        <div class="logo">MURILO <span>IPHONE</span></div>
+        <div class="header-actions">
+            <a href="https://instagram.com/SEU_USER" target="_blank" class="insta-link"><i class="fab fa-instagram"></i></a>
+            <button onclick="checkPass()" style="background:none; border:none; color:rgba(255,255,255,0.2); cursor:pointer;"><i class="fas fa-shield-halved"></i></button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <span class="experience-tag">4 Anos de Mercado</span>
+        <h1>Tecnologia de ponta.<br><span>Confiança Murilo iPhone.</span></h1>
+        <p>Aparelhos selecionados, JBL original e acessórios premium com atendimento personalizado e garantia de quem entende.</p>
+    </section>
+
+    <div class="filter-container">
+        <button class="filter-btn active" onclick="filtrar('todos', this)">Todos</button>
+        <button class="filter-btn" onclick="filtrar('iPhone', this)">iPhones</button>
+        <button class="filter-btn" onclick="filtrar('JBL', this)">Som JBL</button>
+        <button class="filter-btn" onclick="filtrar('Acessórios', this)">Acessórios</button>
+    </div>
+
+    <div id="admin-panel">
+        <h3 style="margin-bottom: 20px;">Gerenciar Estoque</h3>
+        <div class="admin-grid">
+            <input type="text" id="p-nome" placeholder="Modelo do Produto">
+            <input type="text" id="p-preco" placeholder="Preço (R$)">
+            <input type="text" id="p-img" placeholder="Link da Imagem">
+            <select id="p-cat">
+                <option value="iPhone">iPhone</option>
+                <option value="JBL">JBL</option>
+                <option value="Acessórios">Acessórios</option>
+            </select>
+            <button class="btn-buy" style="background: var(--accent); color: white;" onclick="addProduto()">Publicar Agora</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="grid" id="product-grid">
+            </div>
+    </div>
+
+    <a href="https://wa.me/5500000000000" class="wpp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDucmk9LdQPFI2XGGaGsEClZcTY29bTp5M",
+            authDomain: "murilo-iphone.firebaseapp.com",
+            projectId: "murilo-iphone",
+            storageBucket: "murilo-iphone.firebasestorage.app",
+            messagingSenderId: "855202752009",
+            appId: "1:855202752009:web:e5094409cc22da27f3fad8",
+            measurementId: "G-MSK4K91VJM"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const prodRef = collection(db, "produtos");
+
+        let adm = false;
+        let filtro = 'todos';
+
+        window.checkPass = () => {
+            const p = prompt("Senha Administrativa:");
+            if(p === "05122003") {
+                adm = true;
+                document.getElementById('admin-panel').style.display = 'block';
+                render();
+            }
+        };
+
+        window.filtrar = (c, btn) => {
+            filtro = c;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            render();
+        };
+
+        function render() {
+            const q = query(prodRef, orderBy("data", "desc"));
+            onSnapshot(q, (snapshot) => {
+                const grid = document.getElementById('product-grid');
+                grid.innerHTML = '';
+                snapshot.forEach((d) => {
+                    const item = d.data();
+                    const id = d.id;
+                    if(filtro !== 'todos' && item.cat !== filtro) return;
+
+                    grid.innerHTML += `
+                        <div class="product-card">
+                            <img src="${item.img}" alt="${item.nome}">
+                            <small style="color:var(--accent); font-weight:bold; letter-spacing:1px;">${item.cat.toUpperCase()}</small>
+                            <h3 style="margin: 10px 0;">${item.nome}</h3>
+                            <span class="price">R$ ${item.preco}</span>
+                            <button class="btn-buy" onclick="window.open('https://wa.me/5500000000000')">
+                                <i class="fab fa-whatsapp"></i> Comprar
+                            </button>
+                            ${adm ? `<button onclick="remover('${id}')" style="background:none; border:none; color:red; margin-top:15px; cursor:pointer; font-size:0.8rem;">Excluir Item</button>` : ''}
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        window.addProduto = async () => {
+            const nome = document.getElementById('p-nome').value;
+            const preco = document.getElementById('p-preco').value;
+            const img = document.getElementById('p-img').value;
+            const cat = document.getElementById('p-cat').value;
+
+            if(nome && preco) {
+                await addDoc(prodRef, { nome, preco, img, cat, data: new Date() });
+                alert("Cadastrado!");
+                ['p-nome', 'p-preco', 'p-img'].forEach(i => document.getElementById(i).value = '');
+            }
+        };
+
+        window.remover = async (id) => {
+            if(confirm("Remover?")) await deleteDoc(doc(db, "produtos", id));
+        };
+
+        render();
+    </script>
+</body>
+</html>
