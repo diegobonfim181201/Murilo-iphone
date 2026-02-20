@@ -10,16 +10,17 @@
         :root {
             --bg-dark: #020408;
             --accent: #007aff;
-            --accent-glow: rgba(0, 122, 255, 0.5);
-            --surface: rgba(255, 255, 255, 0.05);
-            --border: rgba(255, 255, 255, 0.1);
+            --accent-glow: rgba(0, 122, 255, 0.4);
+            --surface: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
             --text: #ffffff;
+            --glass: rgba(10, 10, 10, 0.6);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        
         body { background: var(--bg-dark); color: var(--text); overflow-x: hidden; min-height: 100vh; }
 
+        /* Fundo Animado */
         .mesh-gradient {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
             background: radial-gradient(at 0% 0%, hsla(215, 98%, 15%, 1) 0, transparent 50%), 
@@ -27,63 +28,79 @@
                         radial-gradient(at 50% 50%, hsla(210, 100%, 5%, 1) 0, transparent 50%);
             background-size: 200% 200%; animation: gradientMove 15s ease infinite;
         }
-
         @keyframes gradientMove { 0% { background-position: 0% 0%; } 50% { background-position: 100% 100%; } 100% { background-position: 0% 0%; } }
 
+        /* Header Estilizado */
         header {
-            background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(20px);
-            padding: 15px 5%; position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: var(--glass); backdrop-filter: blur(25px);
+            padding: 15px 8%; position: fixed; width: 100%; top: 0; z-index: 1000;
             display: flex; justify-content: space-between; align-items: center;
             border-bottom: 1px solid var(--border);
         }
-        .logo { font-size: 1.1rem; font-weight: 800; letter-spacing: -1px; }
-        .logo span { color: var(--accent); }
+        .logo { font-size: 1.3rem; font-weight: 800; letter-spacing: -1px; }
+        .logo span { color: var(--accent); text-shadow: 0 0 15px var(--accent-glow); }
+        .insta-link { color: white; font-size: 1.4rem; transition: 0.3s; text-decoration: none; opacity: 0.8; }
+        .insta-link:hover { opacity: 1; transform: scale(1.1); color: var(--accent); }
 
-        .hero { padding: 140px 5% 40px; text-align: center; }
-        .hero h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 15px; letter-spacing: -1px; line-height: 1.2; }
-        .hero h1 span { background: linear-gradient(to right, #fff, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        /* Seção Hero */
+        .hero { padding: 180px 5% 60px; text-align: center; }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 800; letter-spacing: -2px; line-height: 1.1; margin-bottom: 20px; }
+        .hero h1 span { background: linear-gradient(135deg, #fff 30%, var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-        .filter-container { display: flex; justify-content: center; gap: 8px; margin-bottom: 30px; flex-wrap: wrap; padding: 0 10px; }
+        /* Filtros */
+        .filter-container { display: flex; justify-content: center; gap: 12px; margin-bottom: 50px; flex-wrap: wrap; }
         .filter-btn { 
-            background: var(--surface); border: 1px solid var(--border); color: #ccc; 
-            padding: 10px 18px; border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
-            transition: 0.4s; backdrop-filter: blur(5px);
+            background: var(--surface); border: 1px solid var(--border); color: #999; 
+            padding: 12px 24px; border-radius: 50px; cursor: pointer; font-weight: 600; 
+            transition: 0.4s; backdrop-filter: blur(10px);
         }
-        .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+        .filter-btn:hover { border-color: var(--accent); color: white; }
+        .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
 
+        /* Grid de Produtos */
         .container { padding: 0 5% 100px; max-width: 1400px; margin: 0 auto; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
         
+        /* Card de Produto Tecnológico */
         .product-card {
-            background: rgba(255, 255, 255, 0.03); border-radius: 24px; padding: 20px;
-            border: 1px solid var(--border); backdrop-filter: blur(10px);
-            transition: 0.4s; text-align: center; display: flex; flex-direction: column;
+            background: var(--surface); border-radius: 32px; padding: 25px;
+            border: 1px solid var(--border); backdrop-filter: blur(15px);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center; display: flex; flex-direction: column;
+            animation: cardAppear 0.8s ease backwards;
         }
-        .product-card:hover { transform: translateY(-5px); border-color: var(--accent); }
-        .product-card img { width: 100%; height: 200px; object-fit: contain; margin-bottom: 15px; }
+        @keyframes cardAppear { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         
-        .price-cash { font-size: 0.9rem; color: #aaa; text-decoration: none; margin-top: 10px; }
-        .price-total { font-size: 1.6rem; font-weight: 800; color: var(--text); }
-        .installments { font-size: 1rem; color: #00ff88; margin-bottom: 15px; font-weight: 600; }
-        .interest-tag { font-size: 0.7rem; color: #ff4444; text-transform: uppercase; font-weight: bold; }
+        .product-card:hover { 
+            transform: translateY(-10px) scale(1.02); 
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(0, 122, 255, 0.1);
+        }
+
+        .product-card img { width: 100%; height: 240px; object-fit: contain; margin-bottom: 20px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3)); transition: 0.5s; }
+        .product-card:hover img { transform: scale(1.05); }
+        
+        .price-cash { font-size: 0.9rem; color: #888; margin-top: 15px; letter-spacing: 1px; }
+        .installments { font-size: 1.4rem; color: #00ff88; margin-bottom: 20px; font-weight: 700; text-shadow: 0 0 10px rgba(0, 255, 136, 0.2); }
         
         .btn-buy { 
-            background: white; color: black; border: none; padding: 14px; width: 100%; 
-            border-radius: 14px; font-weight: 700; cursor: pointer; transition: 0.3s;
+            background: #fff; color: #000; border: none; padding: 16px; width: 100%; 
+            border-radius: 18px; font-weight: 800; cursor: pointer; transition: 0.4s;
             display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
         }
-        .btn-buy:hover { background: var(--accent); color: white; }
+        .btn-buy:hover { background: var(--accent); color: white; transform: scale(1.02); }
 
-        #admin-panel { display: none; background: #0a0c10; margin: 100px 5% 20px; padding: 20px; border-radius: 15px; border: 1px solid var(--accent); }
-        .admin-grid { display: flex; flex-direction: column; gap: 10px; }
-        .admin-grid input, .admin-grid select { background: #111; border: 1px solid var(--border); color: white; padding: 12px; border-radius: 10px; font-size: 16px; }
+        /* Painel Admin Moderno */
+        #admin-panel { display: none; background: rgba(5, 10, 20, 0.8); backdrop-filter: blur(30px); margin: 120px 5% 40px; padding: 35px; border-radius: 24px; border: 1px solid var(--accent); animation: fadeIn 0.5s ease; }
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .admin-grid input, .admin-grid select { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: white; padding: 14px; border-radius: 12px; outline: none; transition: 0.3s; }
+        .admin-grid input:focus { border-color: var(--accent); background: rgba(255,255,255,0.1); }
 
-        .wpp-float { position: fixed; bottom: 20px; right: 20px; background: #25d366; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 28px; z-index: 1000; text-decoration: none; }
+        /* Botão Flutuante */
+        .wpp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 30px; z-index: 1000; text-decoration: none; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); transition: 0.3s; }
+        .wpp-float:hover { transform: scale(1.1) rotate(10deg); }
 
-        @media (min-width: 768px) {
-            .hero h1 { font-size: 3.5rem; }
-            .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
-        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
@@ -92,14 +109,14 @@
 
     <header>
         <div class="logo">MURILO <span>IPHONE</span></div>
-        <div class="header-actions">
+        <div class="header-actions" style="display: flex; align-items: center; gap: 20px;">
             <a href="https://instagram.com/SEU_USER" target="_blank" class="insta-link"><i class="fab fa-instagram"></i></a>
-            <button onclick="checkPass()" style="background:none; border:none; color:rgba(255,255,255,0.2); cursor:pointer; margin-left: 15px;"><i class="fas fa-shield-halved"></i></button>
+            <button onclick="checkPass()" style="background:none; border:none; color:rgba(255,255,255,0.3); cursor:pointer;"><i class="fas fa-user-gear"></i></button>
         </div>
     </header>
 
     <section class="hero">
-        <h1>Tecnologia Apple.<br><span>Confiança Murilo iPhone.</span></h1>
+        <h1>O futuro na sua mão.<br><span>Premium Experience.</span></h1>
     </section>
 
     <div class="filter-container">
@@ -110,19 +127,21 @@
     </div>
 
     <div id="admin-panel">
-        <h3 style="margin-bottom: 15px;">Novo Produto</h3>
+        <h3 id="admin-title" style="margin-bottom: 20px; font-weight: 800; color: var(--accent);">GERENCIAR DISPOSITIVO</h3>
         <div class="admin-grid">
-            <input type="text" id="p-nome" placeholder="Modelo">
-            <input type="number" id="p-preco" placeholder="Preço à Vista (R$)">
-            <input type="number" id="p-parcelas" placeholder="Máx. Parcelas">
-            <input type="number" id="p-juros" placeholder="% Juros Total (0 para sem juros)">
-            <input type="text" id="p-img" placeholder="Link da Imagem">
+            <input type="text" id="p-nome" placeholder="Modelo (Ex: iPhone 15 Pro)">
+            <input type="number" id="p-preco" placeholder="Valor à Vista (R$)">
+            <input type="number" id="p-parcelas" placeholder="Máx Parcelas">
+            <input type="number" id="p-juros" placeholder="% Juros Total">
+            <input type="text" id="p-img-link" placeholder="Link da Imagem (Opcional)">
+            <input type="file" id="p-img-file" accept="image/*" style="font-size: 0.7rem;">
             <select id="p-cat">
                 <option value="iPhone">iPhone</option>
                 <option value="JBL">JBL</option>
                 <option value="Acessórios">Acessórios</option>
             </select>
-            <button class="btn-buy" style="background: var(--accent); color: white;" onclick="addProduto()">Cadastrar</button>
+            <button id="btn-salvar" class="btn-buy" style="background: var(--accent); color: white;" onclick="salvarProduto()">SALVAR NO SISTEMA</button>
+            <button id="btn-cancelar" class="btn-buy" style="background: #222; color: #fff; display:none;" onclick="cancelarEdicao()">CANCELAR</button>
         </div>
     </div>
 
@@ -134,31 +153,33 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyDucmk9LdQPFI2XGGaGsEClZcTY29bTp5M",
             authDomain: "murilo-iphone.firebaseapp.com",
             projectId: "murilo-iphone",
-            storageBucket: "murilo-iphone.firebasestorage.app",
+            storageBucket: "murilo-iphone.firebasestorage.app", // Verifique se o seu termina com .appspot.com
             messagingSenderId: "855202752009",
             appId: "1:855202752009:web:e5094409cc22da27f3fad8"
         };
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
+        const storage = getStorage(app);
         const prodRef = collection(db, "produtos");
 
         let adm = false;
+        let editId = null;
         let filtro = 'todos';
 
         window.checkPass = () => {
-            const p = prompt("Senha Administrativa:");
-            if(p === "1912") { // SENHA ALTERADA PARA 1912
+            if(prompt("Acesso Restrito - Senha:") === "1912") {
                 adm = true;
                 document.getElementById('admin-panel').style.display = 'block';
                 render();
-            } else { alert("Senha incorreta!"); }
+            }
         };
 
         window.filtrar = (c, btn) => {
@@ -169,56 +190,108 @@
         };
 
         function render() {
-            const q = query(prodRef, orderBy("data", "desc"));
-            onSnapshot(q, (snapshot) => {
+            onSnapshot(query(prodRef, orderBy("data", "desc")), (snap) => {
                 const grid = document.getElementById('product-grid');
                 grid.innerHTML = '';
-                snapshot.forEach((d) => {
+                let delay = 0;
+                snap.forEach(d => {
                     const item = d.data();
                     if(filtro !== 'todos' && item.cat !== filtro) return;
+                    
+                    const pVista = parseFloat(item.preco || 0);
+                    const pFinal = pVista * (1 + (parseFloat(item.juros || 0)/100));
+                    const vParc = (pFinal / parseInt(item.parcelas || 1)).toLocaleString('pt-BR', {minimumFractionDigits:2});
 
-                    const precoVista = parseFloat(item.preco);
-                    const taxaJuros = parseFloat(item.juros || 0) / 100;
-                    const precoFinal = precoVista * (1 + taxaJuros);
-                    const numParcelas = parseInt(item.parcelas || 1);
-                    const valorParcela = (precoFinal / numParcelas).toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-
-                    grid.innerHTML += `
-                        <div class="product-card">
-                            <img src="${item.img || 'https://via.placeholder.com/300'}" alt="${item.nome}">
-                            <small style="color:var(--accent); font-weight:bold; font-size:0.7rem;">${item.cat.toUpperCase()}</small>
-                            <h3 style="margin: 5px 0;">${item.nome}</h3>
-                            <div class="price-cash">À vista: R$ ${precoVista.toLocaleString('pt-BR')}</div>
-                            <div class="installments">${numParcelas}x de R$ ${valorParcela}</div>
-                            ${taxaJuros > 0 ? '<span class="interest-tag">Com acréscimo no cartão</span>' : '<span class="interest-tag" style="color:#00ff88">Sem juros no cartão</span>'}
-                            <a href="https://wa.me/5500000000000?text=Olá Murilo! Quero saber sobre o ${item.nome}" class="btn-buy" target="_blank">
-                                <i class="fab fa-whatsapp"></i> Comprar
-                            </a>
-                            ${adm ? `<button onclick="remover('${d.id}')" style="background:none; border:none; color:red; margin-top:15px; cursor:pointer; font-size:0.7rem;">Excluir Item</button>` : ''}
-                        </div>
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.style.animationDelay = `${delay}s`;
+                    card.innerHTML = `
+                        <img src="${item.img || 'https://via.placeholder.com/300'}" alt="${item.nome}">
+                        <div style="font-weight: 800; color: var(--accent); font-size: 0.7rem; letter-spacing: 2px;">${item.cat.toUpperCase()}</div>
+                        <h2 style="font-size: 1.4rem; margin: 10px 0;">${item.nome}</h2>
+                        <div class="price-cash">À VISTA R$ ${pVista.toLocaleString('pt-BR')}</div>
+                        <div class="installments">${item.parcelas}x de R$ ${vParc}</div>
+                        <a href="https://wa.me/5500000000000?text=Olá Murilo! Quero garantir meu ${item.nome}" class="btn-buy" target="_blank">
+                            <i class="fab fa-whatsapp"></i> COMPRAR AGORA
+                        </a>
+                        ${adm ? `
+                            <div style="margin-top:20px; display:flex; gap:15px; justify-content:center; border-top: 1px solid var(--border); padding-top: 15px;">
+                                <button onclick="prepararEdicao('${d.id}', ${JSON.stringify(item).replace(/"/g, '&quot;')})" style="color:orange; background:none; border:none; cursor:pointer; font-weight: bold;"><i class="fas fa-pen"></i></button>
+                                <button onclick="remover('${d.id}')" style="color:#ff4444; background:none; border:none; cursor:pointer; font-weight: bold;"><i class="fas fa-trash"></i></button>
+                            </div>
+                        ` : ''}
                     `;
+                    grid.appendChild(card);
+                    delay += 0.1;
                 });
             });
         }
 
-        window.addProduto = async () => {
-            const nome = document.getElementById('p-nome').value;
-            const preco = document.getElementById('p-preco').value;
-            const parcelas = document.getElementById('p-parcelas').value;
-            const juros = document.getElementById('p-juros').value;
-            const img = document.getElementById('p-img').value;
-            const cat = document.getElementById('p-cat').value;
+        window.salvarProduto = async () => {
+            const btn = document.getElementById('btn-salvar');
+            const file = document.getElementById('p-img-file').files[0];
+            const link = document.getElementById('p-img-link').value;
+            let finalImg = link;
 
-            if(nome && preco) {
-                await addDoc(prodRef, { nome, preco, parcelas, juros, img, cat, data: new Date() });
-                alert("Produto cadastrado!");
-                ['p-nome', 'p-preco', 'p-parcelas', 'p-juros', 'p-img'].forEach(i => document.getElementById(i).value = '');
+            if(!document.getElementById('p-nome').value || !document.getElementById('p-preco').value) {
+                return alert("Por favor, preencha o nome e o valor.");
+            }
+
+            btn.disabled = true;
+            btn.innerText = "Sincronizando...";
+
+            try {
+                if (file) {
+                    const sRef = ref(storage, `produtos/${Date.now()}_${file.name}`);
+                    await uploadBytes(sRef, file);
+                    finalImg = await getDownloadURL(sRef);
+                }
+
+                const dados = {
+                    nome: document.getElementById('p-nome').value,
+                    preco: document.getElementById('p-preco').value,
+                    parcelas: document.getElementById('p-parcelas').value,
+                    juros: document.getElementById('p-juros').value,
+                    img: finalImg || 'https://via.placeholder.com/300',
+                    cat: document.getElementById('p-cat').value,
+                    data: new Date()
+                };
+
+                if(editId) {
+                    await updateDoc(doc(db, "produtos", editId), dados);
+                } else {
+                    await addDoc(prodRef, dados);
+                }
+                cancelarEdicao();
+            } catch (e) {
+                alert("Erro no servidor: " + e.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "SALVAR NO SISTEMA";
             }
         };
 
-        window.remover = async (id) => {
-            if(confirm("Remover?")) await deleteDoc(doc(db, "produtos", id));
+        window.prepararEdicao = (id, item) => {
+            editId = id;
+            document.getElementById('admin-title').innerText = "EDITANDO DISPOSITIVO";
+            document.getElementById('p-nome').value = item.nome;
+            document.getElementById('p-preco').value = item.preco;
+            document.getElementById('p-parcelas').value = item.parcelas;
+            document.getElementById('p-juros').value = item.juros;
+            document.getElementById('p-img-link').value = item.img;
+            document.getElementById('p-cat').value = item.cat;
+            document.getElementById('btn-cancelar').style.display = 'block';
+            window.scrollTo({top: 0, behavior: 'smooth'});
         };
+
+        window.cancelarEdicao = () => {
+            editId = null;
+            document.getElementById('admin-title').innerText = "GERENCIAR DISPOSITIVO";
+            ['p-nome', 'p-preco', 'p-parcelas', 'p-juros', 'p-img-link', 'p-img-file'].forEach(i => document.getElementById(i).value = '');
+            document.getElementById('btn-cancelar').style.display = 'none';
+        };
+
+        window.remover = async (id) => { if(confirm("Remover permanentemente do sistema?")) await deleteDoc(doc(db, "produtos", id)); };
 
         render();
     </script>
